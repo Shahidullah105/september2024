@@ -1,0 +1,160 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #0056b3;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background: #003f7f;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      height: 60vh;
+      background: url('https://picsum.photos/1200/500') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* Services Section */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+      background: #f4f4f4;
+    }
+    .service {
+      background: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive Navbar for Mobile */
+    .menu-toggle {
+      display: none;
+      background: #003f7f;
+      padding: 10px;
+      color: white;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+      }
+      nav a {
+        padding: 10px;
+        border-top: 1px solid #004080;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Responsive Website</h1>
+  </header>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰ Menu</div>
+
+  <nav id="navbar">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="hero" class="hero">
+    <h1>Welcome to My Website</h1>
+    <p>Resize the window to see responsiveness in action.</p>
+  </section>
+
+  <section id="services" class="services">
+    <div class="service">
+      <h2>Web Design</h2>
+      <p>Modern, responsive designs for all devices.</p>
+    </div>
+    <div class="service">
+      <h2>Development</h2>
+      <p>Fast and secure websites tailored to your needs.</p>
+    </div>
+    <div class="service">
+      <h2>Marketing</h2>
+      <p>Strategies to grow your online presence.</p>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:40px; text-align:center;">
+    <h2>Contact Us</h2>
+    <p>Email: kaisartushar158@gmail.com</p>
+  </section>
+
+  <footer>
+    <p>© 2025 My Responsive Website | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navbar");
+      nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

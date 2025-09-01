@@ -1,0 +1,175 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Times - Online Newspaper</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    nav {
+      background: #444;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .headline {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .headline h2 {
+      margin: 0 0 10px 0;
+      color: #d9534f;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .article {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .article:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+      margin-top: 30px;
+    }
+
+    button {
+      background: #d9534f;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #b52b27;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Times</h1>
+    <p>Your Trusted Source for News</p>
+  </header>
+
+  <nav>
+    <a onclick="scrollToSection('top')">Top Stories</a>
+    <a onclick="scrollToSection('world')">World</a>
+    <a onclick="scrollToSection('sports')">Sports</a>
+    <a onclick="scrollToSection('tech')">Tech</a>
+  </nav>
+
+  <div class="container">
+    <section id="top" class="headline">
+      <h2>Breaking: Major Event Shakes the World</h2>
+      <p>In a surprising turn of events, something big just happened. Stay tuned for live updates as the story unfolds.</p>
+      <button onclick="alert('Full story coming soon!')">Read More</button>
+    </section>
+
+    <section id="world">
+      <h2>World News</h2>
+      <div class="articles">
+        <div class="article">
+          <h3>Global Leaders Meet</h3>
+          <p>Leaders from around the world gathered today to discuss climate change and global cooperation.</p>
+        </div>
+        <div class="article">
+          <h3>New Peace Agreement</h3>
+          <p>Historic peace deal signed between two long-standing rivals, bringing hope for stability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sports">
+      <h2>Sports</h2>
+      <div class="articles">
+        <div class="article">
+          <h3>Championship Final</h3>
+          <p>The grand final saw an incredible performance with a last-minute goal deciding the winner.</p>
+        </div>
+        <div class="article">
+          <h3>Player Breaks Record</h3>
+          <p>Star athlete sets a new world record, cementing their place in sports history.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <h2>Technology</h2>
+      <div class="articles">
+        <div class="article">
+          <h3>New Smartphone Release</h3>
+          <p>The latest phone model boasts cutting-edge features and sleek design.</p>
+        </div>
+        <div class="article">
+          <h3>AI Innovations</h3>
+          <p>Artificial intelligence continues to advance, reshaping industries and everyday life.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Daily Times | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Smooth scroll to section
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

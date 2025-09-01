@@ -1,0 +1,199 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillUp Training Center</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; }
+
+    /* Header */
+    header {
+      background: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://picsum.photos/1200/400?education') no-repeat center/cover;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.2rem; }
+    .hero button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ff9800;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+    .hero button:hover { background: #e68900; }
+
+    /* Sections */
+    section { padding: 60px 20px; max-width: 1000px; margin: auto; }
+    h2 { text-align: center; color: #007bff; margin-bottom: 20px; }
+
+    /* Courses */
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .course {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .course:hover { transform: scale(1.05); }
+    .course button {
+      margin-top: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .course button:hover { background: #0056b3; }
+
+    /* Contact */
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+    .contact input, .contact textarea {
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .contact button {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .contact button:hover { background: #0056b3; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #007bff;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>SkillUp Training Center</h1>
+    <nav>
+      <a onclick="scrollToSection('home')">Home</a>
+      <a onclick="scrollToSection('courses')">Courses</a>
+      <a onclick="scrollToSection('about')">About</a>
+      <a onclick="scrollToSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>Upgrade Your Skills Today</h1>
+    <p>Join our training programs and build your future career.</p>
+    <button onclick="scrollToSection('courses')">Explore Courses</button>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <h2>Our Popular Courses</h2>
+    <div class="courses">
+      <div class="course">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, JavaScript, and more to become a full-stack developer.</p>
+        <button onclick="enroll('Web Development')">Enroll Now</button>
+      </div>
+      <div class="course">
+        <h3>Digital Marketing</h3>
+        <p>Master SEO, social media, and online ads to grow businesses online.</p>
+        <button onclick="enroll('Digital Marketing')">Enroll Now</button>
+      </div>
+      <div class="course">
+        <h3>Graphic Design</h3>
+        <p>Create stunning visuals using Photoshop, Illustrator, and Figma.</p>
+        <button onclick="enroll('Graphic Design')">Enroll Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p style="text-align:center;">We are a leading training center dedicated to providing quality education in technology, business, and creative skills. Our mission is to empower students with the knowledge they need to succeed.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 SkillUp Training Center | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function enroll(course) {
+      alert("✅ You have enrolled in " + course + "!");
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      alert("📩 Thank you! Your message has been sent.");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Video Website</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    /* Video Background */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    /* Overlay Content */
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+    }
+    .content h1 {
+      font-size: 50px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+      display: none; /* Hidden first for animation */
+    }
+    .content p {
+      font-size: 20px;
+      margin-top: 15px;
+      display: none;
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    .controls button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .controls button:hover {
+      background: rgba(0,0,0,0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video Background -->
+  <video autoplay muted loop class="video-bg" id="bgVideo">
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Overlay Text -->
+  <div class="content">
+    <h1>Welcome to My Website</h1>
+    <p>Beautiful animation with jQuery ✨</p>
+
+    <div class="controls">
+      <button id="playPause">⏸ Pause</button>
+      <button id="fadeText">✨ Animate Text</button>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      // Animate text on load
+      $("h1").fadeIn(2000);
+      $("p").fadeIn(3000);
+
+      // Play / Pause button
+      $("#playPause").click(function(){
+        let video = $("#bgVideo").get(0);
+        if(video.paused){
+          video.play();
+          $(this).text("⏸ Pause");
+        } else {
+          video.pause();
+          $(this).text("▶ Play");
+        }
+      });
+
+      // Fade animation for text
+      $("#fadeText").click(function(){
+        $("h1, p").fadeOut(1000).fadeIn(2000);
+      });
+    });
+  </script>
+
+</body>
+</html>
